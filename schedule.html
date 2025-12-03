@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Schedule plumbing service with A-Team Drains. Request an appointment and receive text updates with your consent." />
+    <title>Schedule Service | A-Team Drains</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700&display=swap"
+        rel="stylesheet">
+    <link rel="icon" type="image/jpeg" href="/images/ms.jpg">
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container nav-inner">
+            <a href="/" class="logo">
+                <h2 class="text-primary">A-Team Drains</h2>
+            </a>
+
+            <button class="nav-toggle" aria-expanded="false" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <div class="nav-links">
+                <ul class="nav-list">
+                    <li><a href="/" class="nav-link">Home</a></li>
+                    <li><a href="/services.html" class="nav-link">Services</a></li>
+                    <li><a href="/schedule.html" class="nav-link">Schedule</a></li>
+                    <li><a href="/about.html" class="nav-link">About</a></li>
+                    <li><a href="/contact.html" class="nav-link">Contact</a></li>
+                </ul>
+                <a href="tel:+17607661880" class="btn btn-primary nav-call">Call (760) 766-1880</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero" style="padding: var(--spacing-lg) 0;">
+        <div class="container">
+            <h1>Schedule Service</h1>
+            <p>Send us your details and we’ll confirm your appointment ASAP.</p>
+        </div>
+    </header>
+
+    <section class="section">
+        <div class="container">
+            <div class="grid grid-2 gap-md">
+                <div class="card" style="background-color: var(--color-bg-off-white);">
+                    <h3 class="text-primary">What to expect</h3>
+                    <ul style="margin-top: 1rem; list-style: disc; padding-left: 1.5rem;">
+                        <li>Same-day call back for urgent service</li>
+                        <li>Clear pricing and ETA before we arrive</li>
+                        <li>Text reminders and updates when you opt in</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3 class="text-primary" style="margin-bottom: 1.5rem;">Request an Appointment</h3>
+                    <form id="schedule-form" style="display: grid; gap: 1rem;" novalidate>
+                        <div>
+                            <label for="schedule-name"
+                                style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Name</label>
+                            <input type="text" id="schedule-name" name="name" required
+                                style="width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 0.25rem;">
+                        </div>
+                        <div>
+                            <label for="schedule-address"
+                                style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Service Address</label>
+                            <input type="text" id="schedule-address" name="address" required
+                                style="width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 0.25rem;">
+                        </div>
+                        <div>
+                            <label for="schedule-phone"
+                                style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Mobile Number</label>
+                            <input type="tel" id="schedule-phone" name="phone" required
+                                style="width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 0.25rem;">
+                        </div>
+                        <label for="sms-consent"
+                            style="display: flex; gap: 0.75rem; align-items: flex-start; font-size: 0.9rem; line-height: 1.4;">
+                            <input type="checkbox" id="sms-consent" name="smsConsent"
+                                style="margin-top: 0.25rem; width: 1rem; height: 1rem;">
+                            <span>
+                                By providing my mobile number and checking this box I agree to receive text messages from
+                                A-Team Drains regarding appointment reminders, follow-up service notifications, and
+                                review requests. Message &amp; data rates may apply. You may receive up to 3 messages per
+                                appointment. Reply STOP to unsubscribe. Reply HELP for help. See our
+                                <a href="/terms.html" class="text-primary" style="text-decoration: underline;">Terms of
+                                    Service</a> and
+                                <a href="/privacy.html" class="text-primary" style="text-decoration: underline;">Privacy
+                                    Policy</a>.
+                            </span>
+                        </label>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Request Service</button>
+                    </form>
+                    <p id="schedule-status" role="status" aria-live="polite"
+                        style="margin-top: 1rem; font-size: 0.95rem; min-height: 1.25rem;"></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer text-center">
+        <div class="container">
+            <p>&copy; 2024 A-Team Drains Inc. All rights reserved.</p>
+            <p style="font-size: 0.9rem; margin-top: 0.5rem; opacity: 0.8;">Desert Hot Springs, CA | Lic #
+                [License Number]</p>
+            <p style="font-size: 0.9rem; margin-top: 0.5rem;">
+                <a href="/terms.html" style="color: var(--color-text-light); text-decoration: underline;">Terms of
+                    Service</a>
+                &nbsp;•&nbsp;
+                <a href="/privacy.html" style="color: var(--color-text-light); text-decoration: underline;">Privacy
+                    Policy</a>
+            </p>
+        </div>
+    </footer>
+
+    <script type="module" src="/main.js"></script>
+</body>
+
+</html>
