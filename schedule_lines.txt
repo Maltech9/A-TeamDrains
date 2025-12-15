@@ -107,7 +107,7 @@
  107:     <footer class="footer text-center">
  108:         <div class="container">
  109:             <p>&copy; 2024 A-Team Drains Inc. All rights reserved.</p>
- 110:             <p style="font-size: 0.9rem; margin-top: 0.5rem; opacity: 0.8;">Desert Hot Springs, CA | Lic #
+ 110:             <p style="font-size: 0.9rem; margin-top: 0.5rem; opacity: 0.8;">Desert Hot Springs, CA | Lic #1122084
  111:                 [License Number]</p>
  112:             <p style="font-size: 0.9rem; margin-top: 0.5rem;">
  113:                 <a href="/terms.html" style="color: var(--color-text-light); text-decoration: underline;">Terms of
