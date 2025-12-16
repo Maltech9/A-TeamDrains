@@ -35,7 +35,7 @@ function describeLocation({ callerCity, callerState }) {
 function buildFallbackMessage({ callerName, callerCity, callerState }) {
   const location = describeLocation({ callerCity, callerState });
 
-  return `Hi${callerName ? ` ${callerName}` : ''}, this is A-Team Drains. We missed your call but would love to help. Reply to this text or call us at (760) 766-1880 for fast service in ${location}.`;
+  return `Hi${callerName ? ` ${callerName}` : ''}, this is A-Team Drains. We missed your call but would love to help. Reply to this text or call us at (760) 844-0296 for fast service in ${location}.`;
 }
 
 function buildVoiceMessage(locationLabel) {
@@ -65,7 +65,7 @@ async function buildAiMessage(context) {
           },
           {
             role: 'user',
-            content: `Create a reassuring SMS (max 320 characters) letting the caller know we missed them, referencing their city or region (${context.callerCity || context.callerState || 'Coachella Valley'}), and inviting them to reply or call (760) 766-1880. Sign off as "A-Team Drains".`
+            content: `Create a reassuring SMS (max 320 characters) letting the caller know we missed them, referencing their city or region (${context.callerCity || context.callerState || 'Coachella Valley'}), and inviting them to reply or call (760) 844-0296. Sign off as "A-Team Drains".`
           }
         ]
       })
