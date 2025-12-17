@@ -154,6 +154,15 @@ ul {
     box-shadow: var(--shadow-card);
 }
 
+.service-summary-image {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 0.75rem;
+    margin-bottom: 1rem;
+    display: block;
+}
+
 .badge {
     padding: 0.45rem 1.25rem;
     border: 1px solid var(--brand-line);
@@ -201,11 +210,13 @@ ul {
 
 .logo::before {
     content: '';
-    width: 16px;
-    height: 16px;
-    border-radius: 50%;
-    background: var(--brand-gold);
-    box-shadow: var(--shadow-glow);
+    width: 120px;
+    height: 36px;
+    border-radius: 0.25rem;
+    background-image: url('/images/ploopy.png');
+    background-size: contain;
+    background-position: left center;
+    background-repeat: no-repeat;
 }
 
 .nav-links {
