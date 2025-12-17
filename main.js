@@ -179,4 +179,96 @@ document.addEventListener('DOMContentLoaded', () => {
         el.classList.add('fade-in');
         observer.observe(el);
     });
+
+    document.querySelectorAll('[data-carousel]').forEach((carousel) => {
+        const track = carousel.querySelector('[data-carousel-track]');
+        const slides = Array.from(carousel.querySelectorAll('[data-carousel-slide]'));
+        const prevBtn = carousel.querySelector('[data-carousel-prev]');
+        const nextBtn = carousel.querySelector('[data-carousel-next]');
+        const dotsWrap = carousel.querySelector('[data-carousel-dots]');
+
+        if (!track || slides.length === 0) return;
+
+        const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
+        const scrollBehavior = prefersReducedMotion ? 'auto' : 'smooth';
+
+        const scrollToSlide = (index) => {
+            const clamped = Math.max(0, Math.min(index, slides.length - 1));
+            const target = slides[clamped];
+            if (!target) return;
+
+            track.scrollTo({ left: target.offsetLeft - track.offsetLeft, behavior: scrollBehavior });
+        };
+
+        const stopOtherVideos = (activeIndex) => {
+            slides.forEach((slide, idx) => {
+                if (idx === activeIndex) return;
+                slide.querySelectorAll('video').forEach(video => video.pause());
+            });
+        };
+
+        const setCurrent = (index) => {
+            dotsWrap?.querySelectorAll('button').forEach((dot, dotIdx) => {
+                dot.setAttribute('aria-current', String(dotIdx === index));
+            });
+
+            if (prevBtn) prevBtn.disabled = index <= 0;
+            if (nextBtn) nextBtn.disabled = index >= slides.length - 1;
+            stopOtherVideos(index);
+        };
+
+        if (dotsWrap) {
+            dotsWrap.innerHTML = '';
+            slides.forEach((_, idx) => {
+                const dot = document.createElement('button');
+                dot.type = 'button';
+                dot.className = 'carousel-dot';
+                dot.setAttribute('aria-label', `Go to video ${idx + 1}`);
+                dot.setAttribute('aria-current', String(idx === 0));
+                dot.addEventListener('click', () => scrollToSlide(idx));
+                dotsWrap.appendChild(dot);
+            });
+        }
+
+        const getClosestIndex = () => {
+            const trackLeft = track.scrollLeft;
+            let bestIndex = 0;
+            let bestDistance = Infinity;
+
+            slides.forEach((slide, idx) => {
+                const left = slide.offsetLeft - track.offsetLeft;
+                const distance = Math.abs(left - trackLeft);
+                if (distance < bestDistance) {
+                    bestDistance = distance;
+                    bestIndex = idx;
+                }
+            });
+
+            return bestIndex;
+        };
+
+        let rafId = 0;
+        const onScroll = () => {
+            cancelAnimationFrame(rafId);
+            rafId = requestAnimationFrame(() => setCurrent(getClosestIndex()));
+        };
+
+        track.addEventListener('scroll', onScroll, { passive: true });
+
+        prevBtn?.addEventListener('click', () => scrollToSlide(getClosestIndex() - 1));
+        nextBtn?.addEventListener('click', () => scrollToSlide(getClosestIndex() + 1));
+
+        carousel.addEventListener('keydown', (event) => {
+            if (event.key === 'ArrowLeft') {
+                event.preventDefault();
+                scrollToSlide(getClosestIndex() - 1);
+            }
+            if (event.key === 'ArrowRight') {
+                event.preventDefault();
+                scrollToSlide(getClosestIndex() + 1);
+            }
+        });
+
+        setCurrent(0);
+    });
 });
