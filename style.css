@@ -243,21 +243,42 @@ ul {
 
 .nav-toggle {
     display: none;
-    width: 3rem;
-    height: 3rem;
-    border-radius: 1rem;
-    border: 1px solid var(--brand-line);
-    background: rgba(255, 255, 255, 0.05);
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.5rem;
+    border: none;
+    background: transparent;
+    padding: 0;
     flex-direction: column;
     justify-content: center;
-    gap: 0.4rem;
+    align-items: center;
+    gap: 0.3rem;
     cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 
 .nav-toggle span {
-    width: 100%;
+    width: 1.6rem;
     height: 2px;
+    border-radius: 999px;
     background: var(--brand-white);
+    transition: transform 0.2s ease, opacity 0.2s ease, background 0.2s ease;
+}
+
+.nav-toggle:hover span {
+    background: var(--brand-gold);
+}
+
+.nav-toggle[aria-expanded="true"] span:nth-child(1) {
+    transform: translateY(5px) rotate(45deg);
+}
+
+.nav-toggle[aria-expanded="true"] span:nth-child(2) {
+    opacity: 0;
+}
+
+.nav-toggle[aria-expanded="true"] span:nth-child(3) {
+    transform: translateY(-5px) rotate(-45deg);
 }
 
 .hero {
