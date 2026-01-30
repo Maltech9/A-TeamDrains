@@ -1,0 +1,12 @@
+{
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [
+        { "type": "host", "value": "ateamdrainsinc.com" }
+      ],
+      "destination": "https://www.ateamdrainsinc.com/$1",
+      "permanent": true
+    }
+  ]
+}

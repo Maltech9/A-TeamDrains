@@ -509,12 +509,7 @@ ul {
 }
 
 .testimonial-card::before {
-    content: '“';
-    position: absolute;
-    top: 0.5rem;
-    left: 1rem;
-    font-size: 3rem;
-    color: rgba(251, 191, 36, 0.35);
+    content: none;
 }
 
 .testimonial-card p {

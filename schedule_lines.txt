@@ -36,7 +36,7 @@
   36:                     <li><a href="/about.html" class="nav-link">About</a></li>
   37:                     <li><a href="/contact.html" class="nav-link">Contact</a></li>
   38:                 </ul>
-  39:                 <a href="tel:+17608440296" class="btn btn-primary nav-call">Call (760) 844-0296</a>
+  39:                 <a href="tel:+17607661880" class="btn btn-primary nav-call">Call 760 766 1880</a>
   40:             </div>
   41:         </div>
   42:     </nav>
@@ -123,3 +123,4 @@
  123: </body>
  124: 
  125: </html>
+

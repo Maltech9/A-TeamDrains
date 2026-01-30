@@ -15,6 +15,10 @@ const client =
 
 const { VoiceResponse } = twilio.twiml;
 
+// Track processed calls to prevent duplicate SMS (in-memory, resets on cold start)
+const processedCalls = new Map();
+const DEDUP_WINDOW_MS = 60000; // 60 seconds
+
 function parsePayload(req) {
   if (!req.body) {
     return {};
@@ -35,7 +39,7 @@ function describeLocation({ callerCity, callerState }) {
 function buildFallbackMessage({ callerName, callerCity, callerState }) {
   const location = describeLocation({ callerCity, callerState });
 
-  return `Hi${callerName ? ` ${callerName}` : ''}, this is A-Team Drains. We missed your call but would love to help. Reply to this text or call us at (760) 844-0296 for fast service in ${location}.`;
+  return `Hi${callerName ? ` ${callerName}` : ''}, this is A-Team Drains. We missed your call but would love to help. Reply to this text or call us at 760 766 1880 for fast service in ${location}.`;
 }
 
 function buildVoiceMessage(locationLabel) {
@@ -65,7 +69,7 @@ async function buildAiMessage(context) {
           },
           {
             role: 'user',
-            content: `Create a reassuring SMS (max 320 characters) letting the caller know we missed them, referencing their city or region (${context.callerCity || context.callerState || 'Coachella Valley'}), and inviting them to reply or call (760) 844-0296. Sign off as "A-Team Drains".`
+            content: `Create a reassuring SMS (max 320 characters) letting the caller know we missed them, referencing their city or region (${context.callerCity || context.callerState || 'Coachella Valley'}), and inviting them to reply or call 760 766 1880. Sign off as "A-Team Drains".`
           }
         ]
       })
@@ -84,21 +88,53 @@ async function buildAiMessage(context) {
 
 async function sendFollowupMessage(callerNumber, context) {
   if (!callerNumber) {
+    console.warn('sendFollowupMessage: No caller number provided');
+    return;
+  }
+
+  if (!client) {
+    console.error('sendFollowupMessage: Twilio client not initialized');
+    return;
+  }
+
+  if (!TWILIO_FROM_NUMBER && !TWILIO_MESSAGING_SERVICE_SID) {
+    console.error('sendFollowupMessage: Missing TWILIO_FROM_NUMBER or TWILIO_MESSAGING_SERVICE_SID - SMS cannot be sent');
     return;
   }
 
   try {
     const smsBody = await buildAiMessage(context);
+    if (!smsBody) {
+      console.error('sendFollowupMessage: Failed to generate SMS body');
+      return;
+    }
 
-    await client.messages.create({
+    const messageParams = {
       to: callerNumber,
-      ...(TWILIO_MESSAGING_SERVICE_SID
-        ? { messagingServiceSid: TWILIO_MESSAGING_SERVICE_SID }
-        : { from: TWILIO_FROM_NUMBER }),
       body: smsBody
+    };
+
+    if (TWILIO_MESSAGING_SERVICE_SID) {
+      messageParams.messagingServiceSid = TWILIO_MESSAGING_SERVICE_SID;
+    } else if (TWILIO_FROM_NUMBER) {
+      messageParams.from = TWILIO_FROM_NUMBER;
+    }
+
+    const result = await client.messages.create(messageParams);
+    console.log('Missed call SMS sent successfully:', {
+      sid: result.sid,
+      to: callerNumber,
+      status: result.status
     });
   } catch (error) {
-    console.error('Missed call SMS failed', error);
+    console.error('Missed call SMS failed:', {
+      error: error.message,
+      code: error.code,
+      status: error.status,
+      callerNumber,
+      hasFromNumber: !!TWILIO_FROM_NUMBER,
+      hasMessagingService: !!TWILIO_MESSAGING_SERVICE_SID
+    });
   }
 }
 
@@ -109,31 +145,69 @@ export default async function handler(req, res) {
   }
 
   if (!client) {
+    console.error('missed-call handler: Twilio client not configured');
     return res.status(500).send('Twilio client not configured.');
   }
 
   const payload = parsePayload(req);
   const dialStatus = payload.DialCallStatus || payload.dialCallStatus;
+  // Use Caller (original caller) first, fallback to From
+  const callerNumber = payload.Caller || payload.From;
 
-  if (dialStatus === 'completed') {
+  console.log('missed-call handler:', {
+    dialStatus,
+    callerNumber,
+    caller: payload.Caller,
+    from: payload.From,
+    hasFromNumber: !!TWILIO_FROM_NUMBER,
+    hasMessagingService: !!TWILIO_MESSAGING_SERVICE_SID
+  });
+
+  // Only skip SMS if call was actually answered and connected
+  // 'completed' means answered and finished, 'connected' means answered
+  // 'no-answer', 'busy', 'failed', 'canceled' are missed calls
+  if (dialStatus === 'completed' || dialStatus === 'connected' || dialStatus === 'answered') {
+    console.log('missed-call handler: Call was answered, skipping SMS');
     res.setHeader('Content-Type', 'text/xml');
     return res.status(200).send('<Response/>');
   }
 
-  const callerNumber = payload.From;
-
   if (!callerNumber) {
+    console.warn('missed-call handler: No caller number in payload', payload);
     res.setHeader('Content-Type', 'text/xml');
     return res.status(400).send('<Response/>');
   }
 
+  // Deduplicate using CallSid to prevent double SMS
+  const callSid = payload.CallSid || payload.callSid;
+  if (callSid) {
+    const now = Date.now();
+    if (processedCalls.has(callSid)) {
+      console.log('missed-call handler: Duplicate webhook for CallSid, skipping SMS', callSid);
+      res.setHeader('Content-Type', 'text/xml');
+      return res.status(200).send('<Response/>');
+    }
+    processedCalls.set(callSid, now);
+    
+    // Clean up old entries to prevent memory leak
+    for (const [sid, timestamp] of processedCalls) {
+      if (now - timestamp > DEDUP_WINDOW_MS) {
+        processedCalls.delete(sid);
+      }
+    }
+  }
+
+  // Extract caller information - these should be available from the original call
   const callerContext = {
-    callerName: payload.CallerName || '',
-    callerCity: payload.CallerCity || '',
-    callerState: payload.CallerState || ''
+    callerName: payload.CallerName || payload.callerName || '',
+    callerCity: payload.CallerCity || payload.callerCity || '',
+    callerState: payload.CallerState || payload.callerState || ''
   };
 
-  const followUpPromise = sendFollowupMessage(callerNumber, callerContext);
+  // IMPORTANT: Send SMS BEFORE responding to Twilio
+  // On serverless (Vercel), function terminates after res.send()
+  // The Twilio API call is fast - it just queues the message
+  await sendFollowupMessage(callerNumber, callerContext);
 
   const voiceResponse = new VoiceResponse();
   voiceResponse.say(
@@ -144,8 +218,6 @@ export default async function handler(req, res) {
   voiceResponse.hangup();
 
   res.setHeader('Content-Type', 'text/xml');
-  res.status(200).send(voiceResponse.toString());
-
-  await followUpPromise;
-  return;
+  return res.status(200).send(voiceResponse.toString());
 }
+
