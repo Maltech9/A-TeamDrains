@@ -180,6 +180,39 @@ document.addEventListener('DOMContentLoaded', () => {
         observer.observe(el);
     });
 
+    document.querySelectorAll('[data-review-widget]').forEach((container) => {
+        const iframe = container.querySelector('iframe');
+        if (!iframe) return;
+
+        const baseSrc = iframe.dataset.baseSrc;
+        if (!baseSrc) return;
+
+        const getPageSizeForWidth = (width) => {
+            if (width < 450) return 1;
+            if (width < 675) return 2;
+            if (width < 918) return 3;
+            if (width < 1144) return 4;
+            return 5;
+        };
+
+        const updateSrc = () => {
+            const pageSize = getPageSizeForWidth(container.offsetWidth || window.innerWidth);
+            const nextSrc = `${baseSrc}${baseSrc.includes('?') ? '&' : '?'}pageSize=${pageSize}`;
+            if (iframe.src !== nextSrc) {
+                iframe.src = nextSrc;
+            }
+        };
+
+        updateSrc();
+
+        if (typeof ResizeObserver !== 'undefined') {
+            const resizeObserver = new ResizeObserver(updateSrc);
+            resizeObserver.observe(container);
+        } else {
+            window.addEventListener('resize', updateSrc);
+        }
+    });
+
     document.querySelectorAll('[data-carousel]').forEach((carousel) => {
         const track = carousel.querySelector('[data-carousel-track]');
         const slides = Array.from(carousel.querySelectorAll('[data-carousel-slide]'));

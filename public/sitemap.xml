@@ -2,122 +2,92 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.ateamdrainsinc.com/</loc>
-    <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://www.ateamdrainsinc.com/services.html</loc>
-    <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://www.ateamdrainsinc.com/about.html</loc>
-    <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://www.ateamdrainsinc.com/contact.html</loc>
-    <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://www.ateamdrainsinc.com/schedule.html</loc>
-    <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://www.ateamdrainsinc.com/terms.html</loc>
-    <changefreq>yearly</changefreq>
   </url>
   <url>
     <loc>https://www.ateamdrainsinc.com/privacy.html</loc>
-    <changefreq>yearly</changefreq>
-  </url>
-  <url>
-    <loc>https://www.ateamdrainsinc.com/drain-cleaning.html</loc>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://www.ateamdrainsinc.com/sewer-line-cleaning.html</loc>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://www.ateamdrainsinc.com/hydro-jetting.html</loc>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://www.ateamdrainsinc.com/sewer-camera-inspection.html</loc>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://www.ateamdrainsinc.com/clog-removal.html</loc>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://www.ateamdrainsinc.com/root-intrusion-removal.html</loc>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://www.ateamdrainsinc.com/emergency-drain-cleaning.html</loc>
-    <changefreq>daily</changefreq>
-  </url>
-  <url>
-    <loc>https://www.ateamdrainsinc.com/kitchen-drain-cleaning.html</loc>
-    <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://www.ateamdrainsinc.com/bathroom-drain-cleaning.html</loc>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://www.ateamdrainsinc.com/commercial-drain-cleaning.html</loc>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://www.ateamdrainsinc.com/palm-springs.html</loc>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://www.ateamdrainsinc.com/palm-desert.html</loc>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://www.ateamdrainsinc.com/cathedral-city.html</loc>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://www.ateamdrainsinc.com/rancho-mirage.html</loc>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://www.ateamdrainsinc.com/indian-wells.html</loc>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://www.ateamdrainsinc.com/la-quinta.html</loc>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://www.ateamdrainsinc.com/indio.html</loc>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://www.ateamdrainsinc.com/coachella.html</loc>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://www.ateamdrainsinc.com/desert-hot-springs.html</loc>
-    <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://www.ateamdrainsinc.com/bermuda-dunes.html</loc>
-    <changefreq>weekly</changefreq>
   </url>
   <url>
-    <loc>https://www.ateamdrainsinc.com/thousand-palms.html</loc>
-    <changefreq>weekly</changefreq>
+    <loc>https://www.ateamdrainsinc.com/cathedral-city.html</loc>
+  </url>
+  <url>
+    <loc>https://www.ateamdrainsinc.com/clog-removal.html</loc>
+  </url>
+  <url>
+    <loc>https://www.ateamdrainsinc.com/coachella.html</loc>
+  </url>
+  <url>
+    <loc>https://www.ateamdrainsinc.com/commercial-drain-cleaning.html</loc>
+  </url>
+  <url>
+    <loc>https://www.ateamdrainsinc.com/desert-hot-springs.html</loc>
+  </url>
+  <url>
+    <loc>https://www.ateamdrainsinc.com/drain-cleaning.html</loc>
+  </url>
+  <url>
+    <loc>https://www.ateamdrainsinc.com/emergency-drain-cleaning.html</loc>
+  </url>
+  <url>
+    <loc>https://www.ateamdrainsinc.com/hydro-jetting.html</loc>
+  </url>
+  <url>
+    <loc>https://www.ateamdrainsinc.com/indian-wells.html</loc>
+  </url>
+  <url>
+    <loc>https://www.ateamdrainsinc.com/indio.html</loc>
+  </url>
+  <url>
+    <loc>https://www.ateamdrainsinc.com/kitchen-drain-cleaning.html</loc>
+  </url>
+  <url>
+    <loc>https://www.ateamdrainsinc.com/la-quinta.html</loc>
   </url>
   <url>
     <loc>https://www.ateamdrainsinc.com/morongo-valley.html</loc>
-    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://www.ateamdrainsinc.com/palm-desert.html</loc>
+  </url>
+  <url>
+    <loc>https://www.ateamdrainsinc.com/palm-springs.html</loc>
+  </url>
+  <url>
+    <loc>https://www.ateamdrainsinc.com/rancho-mirage.html</loc>
+  </url>
+  <url>
+    <loc>https://www.ateamdrainsinc.com/root-intrusion-removal.html</loc>
+  </url>
+  <url>
+    <loc>https://www.ateamdrainsinc.com/sewer-camera-inspection.html</loc>
+  </url>
+  <url>
+    <loc>https://www.ateamdrainsinc.com/sewer-line-cleaning.html</loc>
+  </url>
+  <url>
+    <loc>https://www.ateamdrainsinc.com/thousand-palms.html</loc>
   </url>
   <url>
     <loc>https://www.ateamdrainsinc.com/yucca-valley.html</loc>
-    <changefreq>weekly</changefreq>
   </url>
 </urlset>

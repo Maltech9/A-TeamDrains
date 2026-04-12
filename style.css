@@ -26,6 +26,12 @@
     --content-width: 1200px;
     --font-body: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
     --font-heading: 'Outfit', 'Inter', sans-serif;
+    --color-bg-off-white: rgba(255, 255, 255, 0.05);
+    --color-accent: var(--brand-gold);
+    --color-text: var(--brand-slate);
+    --color-text-light: var(--brand-ice);
+    --shadow-lg: var(--shadow-soft);
+    --spacing-lg: var(--space-lg);
 }
 
 *,
@@ -72,6 +78,38 @@ ul {
 .container {
     width: min(100% - 2.5rem, var(--content-width));
     margin: 0 auto;
+}
+
+.grid {
+    display: grid;
+}
+
+.grid-2 {
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.grid-3 {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.gap-md {
+    gap: var(--space-sm);
+}
+
+.items-center {
+    align-items: center;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.text-primary {
+    color: var(--brand-white);
+}
+
+.text-accent {
+    color: var(--brand-gold);
 }
 
 .btn {
@@ -152,6 +190,24 @@ ul {
     border-radius: var(--radius-md);
     padding: var(--space-sm);
     box-shadow: var(--shadow-card);
+}
+
+.card {
+    background: rgba(5, 20, 40, 0.85);
+    border: 1px solid var(--brand-line);
+    border-radius: var(--radius-md);
+    padding: var(--space-sm);
+    box-shadow: var(--shadow-card);
+}
+
+.card h2,
+.card h3 {
+    margin-bottom: 0.65rem;
+}
+
+.card p,
+.card li {
+    color: var(--brand-slate);
 }
 
 .service-summary-image {
@@ -556,6 +612,118 @@ ul {
     text-decoration: underline;
 }
 
+.widget-shell {
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--brand-line);
+    background: rgba(2, 12, 30, 0.9);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+}
+
+.widget-frame {
+    display: block;
+    width: 100%;
+    border: none;
+    background: #fff;
+}
+
+.widget-frame.gallery,
+.widget-frame.posts {
+    min-height: 480px;
+}
+
+.widget-frame.reviews {
+    min-height: 340px;
+}
+
+.faq-list,
+.link-card-grid {
+    display: grid;
+    gap: var(--space-sm);
+}
+
+.faq-list {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+.faq-item {
+    border-radius: var(--radius-md);
+    border: 1px solid var(--brand-line);
+    padding: var(--space-sm);
+    background: rgba(2, 18, 38, 0.8);
+}
+
+.faq-item h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+    color: var(--brand-white);
+}
+
+.faq-item p {
+    color: var(--brand-slate);
+}
+
+.link-card-grid {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.mini-link-card {
+    display: block;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--brand-line);
+    padding: var(--space-sm);
+    background: rgba(2, 18, 38, 0.82);
+    box-shadow: var(--shadow-card);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.mini-link-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(251, 191, 36, 0.45);
+}
+
+.mini-link-card h3 {
+    font-size: 1.05rem;
+    margin-bottom: 0.45rem;
+    color: var(--brand-white);
+}
+
+.mini-link-card p {
+    color: var(--brand-slate);
+}
+
+.review-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-xs);
+    margin-top: var(--space-sm);
+}
+
+.review-note {
+    margin-top: 0.9rem;
+    color: var(--brand-slate);
+    font-size: 0.95rem;
+    text-align: center;
+}
+
+.section-links {
+    margin-top: var(--space-sm);
+}
+
+.cta-inline-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem 1rem;
+    margin-top: 1rem;
+}
+
+.cta-inline-links a {
+    color: var(--brand-white);
+    text-decoration: underline;
+}
+
 .fade-in {
     opacity: 0;
     transform: translateY(25px);
@@ -624,6 +792,15 @@ ul {
 
     .section {
         padding: var(--space-md) 0;
+    }
+
+    .widget-frame.gallery,
+    .widget-frame.posts {
+        min-height: 420px;
+    }
+
+    .widget-frame.reviews {
+        min-height: 320px;
     }
 }
 
