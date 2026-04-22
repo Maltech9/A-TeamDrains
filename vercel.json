@@ -8,5 +8,9 @@
       "destination": "https://www.ateamdrainsinc.com/$1",
       "permanent": true
     }
+  ],
+  "rewrites": [
+    { "source": "/ops-console", "destination": "/api/admin" },
+    { "source": "/ops-console/logout", "destination": "/api/admin/logout" }
   ]
 }
