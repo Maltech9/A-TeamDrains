@@ -2,8 +2,6 @@ import './style.css';
 
 console.log('A-Team Drains website loaded');
 
-// Mobile menu toggle logic (to be implemented if needed)
-
 document.addEventListener('DOMContentLoaded', () => {
     // Add active class to current nav link
     const currentPath = window.location.pathname;

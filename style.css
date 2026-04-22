@@ -976,3 +976,8 @@ ul {
         display: none;
     }
 }
+
+/* LeadConnector (GHL) web chat — keep launcher/panel above site chrome */
+chat-widget {
+    z-index: 99999 !important;
+}
