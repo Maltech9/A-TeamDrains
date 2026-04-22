@@ -188,11 +188,9 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!baseSrc) return;
 
         const getPageSizeForWidth = (width) => {
-            if (width < 450) return 1;
-            if (width < 675) return 2;
-            if (width < 918) return 3;
-            if (width < 1144) return 4;
-            return 5;
+            if (width < 500) return 1;
+            if (width < 768) return 2;
+            return 3;
         };
 
         const updateSrc = () => {

@@ -615,25 +615,70 @@ ul {
 .widget-shell {
     border-radius: var(--radius-lg);
     border: 1px solid var(--brand-line);
-    background: rgba(2, 12, 30, 0.9);
+    background: var(--brand-ink);
     box-shadow: var(--shadow-card);
-    overflow: hidden;
+    padding: var(--space-sm);
+}
+
+.widget-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.15rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--brand-muted);
+}
+
+.widget-bar::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--brand-gold);
+    flex-shrink: 0;
+    box-shadow: 0 0 6px rgba(251, 191, 36, 0.5);
 }
 
 .widget-frame {
     display: block;
     width: 100%;
     border: none;
-    background: #fff;
+    border-radius: calc(var(--radius-lg) - 0.5rem);
+    background: #fafbfd;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
 }
 
 .widget-frame.gallery,
 .widget-frame.posts {
-    min-height: 480px;
+    min-height: 460px;
+    height: 52vw;
+    max-height: 560px;
 }
 
 .widget-frame.reviews {
-    min-height: 340px;
+    min-height: 260px;
+    height: 28vw;
+    max-height: 320px;
+    filter: brightness(0.96) saturate(0.9);
+}
+
+.widget-shell[data-review-widget] {
+    position: relative;
+}
+
+.widget-shell[data-review-widget]::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3.5rem;
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+    background: linear-gradient(to top, var(--brand-ink), transparent);
+    pointer-events: none;
+    z-index: 1;
 }
 
 .faq-list,
@@ -794,13 +839,30 @@ ul {
         padding: var(--space-md) 0;
     }
 
+    .widget-shell {
+        padding: var(--space-xs);
+    }
+
+    .widget-shell::before {
+        inset: var(--space-xs);
+        border-radius: calc(var(--radius-lg) - 0.35rem);
+    }
+
+    .widget-frame {
+        border-radius: calc(var(--radius-lg) - 0.35rem);
+    }
+
     .widget-frame.gallery,
     .widget-frame.posts {
-        min-height: 420px;
+        min-height: 380px;
+        height: 80vw;
+        max-height: 480px;
     }
 
     .widget-frame.reviews {
-        min-height: 320px;
+        min-height: 240px;
+        height: 55vw;
+        max-height: 300px;
     }
 }
 
